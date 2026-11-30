@@ -104,12 +104,6 @@
 
   system.defaults = {
     screencapture.target = "clipboard";
-    NSGlobalDomain.AppleFontSmoothing = 0;
-    CustomUserPreferences = {
-      NSGlobalDomain = {
-        CGFontRenderingFontSmoothingDisabled = false;
-      };
-    };
   };
 
   # Set Git commit hash for darwin-version.
