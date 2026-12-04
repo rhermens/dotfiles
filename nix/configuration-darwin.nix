@@ -62,6 +62,7 @@
         ./home/development.nix
         ./home/notes.nix
         ./home/work.nix
+        ./home/qdrant-darwin.nix
       ];
       home.homeDirectory = "/Users/roy";
     };
