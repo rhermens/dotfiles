@@ -3,6 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    # Discord's new module loader needs the build_info.json fix, not yet in nixos-unstable.
+    nixpkgs-discord.url = "github:nixos/nixpkgs/8407ed5c6eb456f9726b5277d15ce27372f4c53f";
     # Last nixpkgs revision with tmux 3.7c; tmux 3.8 segfaults in choose-tree.
     nixpkgs-tmux.url = "github:nixos/nixpkgs/3d5072d4576db81df6e1c7fc23eadec306677491";
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
@@ -69,6 +71,16 @@
 
   outputs = { self, nixpkgs, disko, sops-nix, nixpkgs-tmux, determinate, nix-darwin, home-manager, lanzaboote, hp-tracerled, git-watch, ... }@inputs:
     let
+      discordPin = {
+        nixpkgs.overlays = [
+          (final: prev: {
+            discord = (import inputs.nixpkgs-discord {
+              system = prev.stdenv.hostPlatform.system;
+              config = prev.config;
+            }).discord;
+          })
+        ];
+      };
       tmuxPin = {
         nixpkgs.overlays = [
           (final: prev: {
@@ -86,6 +98,7 @@
           specialArgs = { inherit inputs; };
           modules = [
             tmuxPin
+            discordPin
             ./nix/configuration-omen.nix
           ];
         };
@@ -93,6 +106,7 @@
           specialArgs = { inherit inputs; };
           modules = [
             tmuxPin
+            discordPin
             ./nix/configuration-msi.nix
           ];
         };
@@ -100,6 +114,7 @@
           specialArgs = { inherit inputs; };
           modules = [
             tmuxPin
+            discordPin
             ./nix/configuration-server.nix
           ];
         };
