@@ -27,9 +27,13 @@ end
 wt.tmux.session(true)
 local ticket = wt.worktree and wt.worktree:match("^[A-Z]+%-%d+$")
 if ticket then
+    local jira_socket = "/tmp/" .. ticket .. "-jira-stream.sock"
+    local github_socket = "/tmp/" .. ticket .. "-github-stream.sock"
+    wt.tmux.env("WT_JIRA_SOCKET", jira_socket)
+    wt.tmux.env("WT_GITHUB_SOCKET", github_socket)
     wt.tmux.window({
-        "jira-stream watch --ticket " .. ticket .. " --socket /tmp/" .. wt.worktree .. "-jira-stream.sock",
-        "github-stream --socket /tmp/" .. wt.worktree .. "-github-stream.sock"
+        "jira-stream watch --ticket " .. ticket .. " --socket " .. jira_socket,
+        "github-stream --socket " .. github_socket
     })
 else
     wt.tmux.window(nil) -- blank shell window
@@ -42,8 +46,7 @@ if ticket then
     local name = string.format("%s (%s)", wt.worktree, wt.source)
     local title = jira_ticket_title(ticket)
     wt.tmux.session_name(title ~= "" and (name .. " - " .. title) or name)
-    local command = 'claude --append-system-prompt "$(cat "$HOME/dotfiles/ai/SOCKETS.md")"'
-    wt.tmux.window(wt.args[0] and string.format('%s "%s"', command, wt.args[0]) or command)
-else
-    wt.tmux.window(wt.args[0] and string.format("claude \"%s\"", wt.args[0]) or "claude")
 end
+
+local arg = wt.args[0]
+wt.tmux.window(arg and ("claude '" .. arg:gsub("'", "'\\''") .. "'") or "claude")

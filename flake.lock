@@ -2,11 +2,11 @@
   "nodes": {
     "agents": {
       "locked": {
-        "lastModified": 1795527277,
-        "narHash": "sha256-mIEAwlovixY9OnwDNZlfctQo3WXz+3+8u5Lne7aba1Q=",
+        "lastModified": 1796991877,
+        "narHash": "sha256-USQsMO/pphUykKuhY460zsAtDXp99tAdLflBtRe+O74=",
         "owner": "rhermens",
         "repo": ".agents",
-        "rev": "75beef369b2164a60014813a8afc9a1f0db6ff44",
+        "rev": "bed5c93b0a0666f434b8e767e2d5e8da9cdfa59a",
         "type": "github"
       },
       "original": {
@@ -684,22 +684,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-discord": {
-      "locked": {
-        "lastModified": 1796551547,
-        "narHash": "sha256-5vXR7U6QxrE8xN44rrm8cZPKariJW5iRpl4qeaLh8Gs=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "8407ed5c6eb456f9726b5277d15ce27372f4c53f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "8407ed5c6eb456f9726b5277d15ce27372f4c53f",
-        "type": "github"
-      }
-    },
     "nixpkgs-regression": {
       "locked": {
         "lastModified": 1643052045,
@@ -748,11 +732,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1796541329,
-        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
+        "lastModified": 1796840808,
+        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
         "type": "github"
       },
       "original": {
@@ -842,7 +826,6 @@
         "man-mcp": "man-mcp",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs_3",
-        "nixpkgs-discord": "nixpkgs-discord",
         "nixpkgs-tmux": "nixpkgs-tmux",
         "noctalia": "noctalia",
         "qmd": "qmd",
@@ -1005,11 +988,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796987615,
-        "narHash": "sha256-xYdCMOVQ7pUwJ7umEzWBBpvil5pghTNgxc+6e8MpdgQ=",
+        "lastModified": 1796990461,
+        "narHash": "sha256-y1UyxU48D0eFf6J0HwWGASprXx/RReNBhvE9zc6bYm4=",
         "owner": "rhermens",
         "repo": "wt",
-        "rev": "42f60961674778faa1ccfcca84dc6ef2338be73f",
+        "rev": "0cf695b8ea8011e9d59a01825bb7adfd9adc5c15",
         "type": "github"
       },
       "original": {
