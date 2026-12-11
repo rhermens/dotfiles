@@ -37,7 +37,9 @@
     pkgs.lazygit
     pkgs.gh
     pkgs.delta
+    pkgs.coreutils
     inputs.wt.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.jira-stream.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.github-stream.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     pkgs.mongodb-compass
