@@ -1005,11 +1005,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796392381,
-        "narHash": "sha256-CclCZK6MHapp49+h0ovMuQvKrb+t/B6PVIlu6VfhmUY=",
+        "lastModified": 1796987615,
+        "narHash": "sha256-xYdCMOVQ7pUwJ7umEzWBBpvil5pghTNgxc+6e8MpdgQ=",
         "owner": "rhermens",
         "repo": "wt",
-        "rev": "add6d8694c2e90ee56cb4964b4ee650e2ec71ae6",
+        "rev": "42f60961674778faa1ccfcca84dc6ef2338be73f",
         "type": "github"
       },
       "original": {
