@@ -12,7 +12,7 @@ end
 
 local function jira_ticket_title(ticket)
     local command = string.format(
-        [[timeout 5s jira-stream fetch --ticket %s 2>/dev/null | jq -er --arg key %s 'select(.key == $key) | .fields.summary // empty']],
+        [[timeout 5s jira-stream fetch --ticket %s 2>/dev/null | jq -er --arg key %s 'select(.key == $key) | .fields.parent.fields.summary // .fields.summary // empty']],
         ticket, ticket
     )
     local pipe = io.popen(command, "r")
