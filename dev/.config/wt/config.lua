@@ -49,4 +49,4 @@ if ticket then
 end
 
 local arg = wt.args[0]
-wt.tmux.window(arg and ("claude '" .. arg:gsub("'", "'\\''") .. "'") or "claude")
+wt.tmux.window(arg and ("agy '" .. arg:gsub("'", "'\\''") .. "'") or "agy")

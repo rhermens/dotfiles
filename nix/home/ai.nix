@@ -36,9 +36,10 @@ in
       buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.zstd ];
     }))
     pkgs.llmfit
-    pkgs.bubblewrap
     pkgs.chatgpt
     inputs.qmd.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+    pkgs.bubblewrap
   ];
 
   home.file = {
@@ -161,12 +162,16 @@ in
     };
     skills = flattenedAgentSkills;
     mutableSettings = true;
+    permissions = {
+      allow = [ "mcp(*)" ];
+      deny = [ "command(sudo)" ];
+    };
     settings = {
       editorMode = "vim";
       vimInsertFirst = true;
       agentMode = "auto";
       enableTerminalSandbox = true;
-      toolPermission = "proceed-in-sandbox";
+      toolPermission = "always-proceed";
     };
   };
 
