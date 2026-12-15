@@ -1,4 +1,26 @@
 { config, inputs, lib, pkgs, ... }:
+let
+  skillsRoot = inputs.agents + "/skills";
+  flattenedAgentSkills = lib.concatMapAttrs (
+    category: type:
+    if type != "directory" then
+      { }
+    else
+      let
+        catDir = skillsRoot + "/${category}";
+      in
+      if builtins.pathExists (catDir + "/SKILL.md") then
+        { ${category} = catDir; }
+      else
+        lib.concatMapAttrs (
+          skill: skillType:
+          if skillType == "directory" && builtins.pathExists (catDir + "/${skill}/SKILL.md") then
+            { ${skill} = catDir + "/${skill}"; }
+          else
+            { }
+        ) (builtins.readDir catDir)
+  ) (builtins.readDir skillsRoot);
+in
 {
   imports = [
     inputs.agents.homeManagerModules.default
@@ -134,10 +156,16 @@
   programs.antigravity-cli = {
     enable = true;
     enableMcpIntegration = true;
-    skills = "${inputs.agents}/skills";
+    context = {
+      AGENTS = ./../../ai/AGENTS.md;
+    };
+    skills = flattenedAgentSkills;
     mutableSettings = true;
     settings = {
       editorMode = "vim";
+      agentMode = "auto";
+      enableTerminalSandbox = true;
+      toolPermission = "proceed-in-sandbox";
     };
   };
 
