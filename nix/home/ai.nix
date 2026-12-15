@@ -163,6 +163,7 @@ in
     mutableSettings = true;
     settings = {
       editorMode = "vim";
+      vimInsertFirst = true;
       agentMode = "auto";
       enableTerminalSandbox = true;
       toolPermission = "proceed-in-sandbox";
