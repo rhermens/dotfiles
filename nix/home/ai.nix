@@ -1,4 +1,26 @@
 { config, inputs, lib, pkgs, ... }:
+let
+  skillsRoot = inputs.agents + "/skills";
+  flattenedAgentSkills = lib.concatMapAttrs (
+    category: type:
+    if type != "directory" then
+      { }
+    else
+      let
+        catDir = skillsRoot + "/${category}";
+      in
+      if builtins.pathExists (catDir + "/SKILL.md") then
+        { ${category} = catDir; }
+      else
+        lib.concatMapAttrs (
+          skill: skillType:
+          if skillType == "directory" && builtins.pathExists (catDir + "/${skill}/SKILL.md") then
+            { ${skill} = catDir + "/${skill}"; }
+          else
+            { }
+        ) (builtins.readDir catDir)
+  ) (builtins.readDir skillsRoot);
+in
 {
   imports = [
     inputs.agents.homeManagerModules.default
@@ -14,6 +36,7 @@
       buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.zstd ];
     }))
     pkgs.llmfit
+    pkgs.bubblewrap
     pkgs.chatgpt
     inputs.qmd.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
@@ -25,6 +48,22 @@
     ".pi/agent/extensions".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/ai/.pi/agent/extensions";
     ".pi/agent/themes".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/ai/.pi/agent/themes";
     ".pi/agent/mcp.json".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/mcp/mcp.json";
+    ".gemini/config/hooks.json".source = (pkgs.formats.json { }).generate "antigravity-hooks.json" {
+      tmux-notify = {
+        Stop = [
+          {
+            type = "command";
+            command = ''"$HOME/.config/tmux/session-option-notify.sh" && printf "{}"'';
+            timeout = 5;
+          }
+          {
+            type = "command";
+            command = ''"$HOME/.config/tmux/window-notify.sh" && printf "{}"'';
+            timeout = 5;
+          }
+        ];
+      };
+    };
   };
 
   home.sessionVariables = {
@@ -110,6 +149,53 @@
             }
           ];
         };
+      };
+    };
+  };
+
+  programs.antigravity-cli = {
+    enable = true;
+    enableMcpIntegration = true;
+    context = {
+      AGENTS = ./../../ai/AGENTS.md;
+    };
+    skills = flattenedAgentSkills;
+    mutableSettings = true;
+    settings = {
+      editorMode = "vim";
+      vimInsertFirst = true;
+      agentMode = "auto";
+      enableTerminalSandbox = true;
+      toolPermission = "proceed-in-sandbox";
+    };
+  };
+
+  programs.codex = {
+    enable = true;
+    enableMcpIntegration = true;
+    mutableSettings = true;
+    skills = "${inputs.agents}/skills";
+    settings = {
+      approval_policy = "on-request";
+      approvals_reviewer = "auto_review";
+      hooks.Stop = [
+        {
+          hooks = [
+            {
+              type = "command";
+              command = ''"$HOME/.config/tmux/session-option-notify.sh"'';
+              timeout = 5;
+            }
+            {
+              type = "command";
+              command = ''"$HOME/.config/tmux/window-notify.sh"'';
+              timeout = 5;
+            }
+          ];
+        }
+      ];
+      tui = {
+        vim_mode_default = true;
       };
     };
   };

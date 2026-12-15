@@ -25,6 +25,24 @@
       ./x/nix.nix
     ];
 
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit inputs; };
+    users.roy = {
+      imports = [
+        ./home-core.nix
+        ./home/terminal.nix
+        ./home/ai.nix
+        ./home/fs.nix
+        ./home/development.nix
+        ./home/notes.nix
+        ./home/media-editing.nix
+        ./home/office.nix
+      ];
+    };
+  };
+
   # Allow unfree packages
   nixpkgs = {
     hostPlatform = "x86_64-linux";
@@ -148,23 +166,6 @@
     shell = pkgs.zsh;
   };
   users.extraGroups.vboxusers.members = [ "roy" ];
-
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    extraSpecialArgs = { inherit inputs; };
-    users.roy = {
-      imports = [
-        ./home-core.nix
-        ./home/terminal.nix
-        ./home/ai.nix
-        ./home/fs.nix
-        ./home/development.nix
-        ./home/notes.nix
-        ./home/media-editing.nix
-      ];
-    };
-  };
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
