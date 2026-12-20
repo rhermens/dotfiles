@@ -27,9 +27,6 @@
   programs.mcp = {
     enable = true;
     servers = {
-      exa = {
-        url = "https://mcp.exa.ai/mcp";
-      };
       man = {
         command = "man-mcp";
         args = [ "serve" ];
