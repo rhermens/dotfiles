@@ -181,6 +181,7 @@
     transmission_4-qt
     lsof
     gnome-disk-utility
+    inputs.exiled-exchange-2.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   programs.nix-ld.enable = true;

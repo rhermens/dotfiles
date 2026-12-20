@@ -67,7 +67,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, disko, sops-nix, nixpkgs-tmux, determinate, nix-darwin, home-manager, lanzaboote, hp-tracerled, git-watch, ... }@inputs:
+  outputs = { self, nixpkgs, disko, sops-nix, nixpkgs-tmux, determinate, nix-darwin, home-manager, lanzaboote, hp-tracerled, git-watch, exiled-exchange-2, ... }@inputs:
     let
       tmuxPin = {
         nixpkgs.overlays = [
