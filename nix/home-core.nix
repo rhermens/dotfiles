@@ -4,7 +4,9 @@
   home.stateVersion = "26.05";
   programs.home-manager.enable = true;
 
-  imports = [ inputs.sops-nix.homeManagerModules.sops ];
+  imports = [
+    inputs.sops-nix.homeManagerModules.sops
+  ];
 
   home.packages = [
     (if pkgs.stdenv.hostPlatform.isDarwin then pkgs.glibtool else pkgs.libtool)
@@ -13,6 +15,7 @@
     pkgs.hydra-check
 
     pkgs.tmux
+    inputs.tmuxl.packages.${pkgs.stdenv.hostPlatform.system}.default
     pkgs.tree
     pkgs.tree-sitter
     pkgs.neovim
@@ -39,6 +42,7 @@
     ".config/git".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/core/.config/git";
     ".config/nvim".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/nvim/.config/nvim";
     ".config/tmux".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/terminal/.config/tmux";
+    ".config/tmuxl".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/dev/.config/tmuxl";
     ".config/wt".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/dev/.config/wt";
     ".tool-versions".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/dev/.tool-versions";
   };

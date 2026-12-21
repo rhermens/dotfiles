@@ -23,30 +23,19 @@ local function jira_ticket_title(ticket)
     return pipe:close() and session_label(summary) or ""
 end
 
--- Create a tmux session with extra windows
-wt.tmux.session(true)
-local ticket = wt.worktree and wt.worktree:match("^[A-Z]+%-%d+$")
-if ticket then
-    local jira_socket = "/tmp/" .. ticket .. "-jira-stream.sock"
-    local github_socket = "/tmp/" .. ticket .. "-github-stream.sock"
-    wt.tmux.env("WT_JIRA_SOCKET", jira_socket)
-    wt.tmux.env("WT_GITHUB_SOCKET", github_socket)
-    wt.tmux.window({
-        "jira-stream watch --ticket " .. ticket .. " --socket " .. jira_socket,
-        "github-stream --socket " .. github_socket
-    })
-else
-    wt.tmux.window(nil) -- blank shell window
+local function shell_quote(value)
+    return "'" .. value:gsub("'", "'\\''") .. "'"
 end
-wt.tmux.window(nil)
-wt.tmux.window("nvim") -- open neovim
-wt.tmux.window(nil)
 
+local target_dir = wt.worktree
+local worktree_name = target_dir:match("([^/]+)/*$")
+local session_name = string.format("%s (%s)", worktree_name, wt.source)
+local ticket = worktree_name:match("^[A-Z]+%-%d+$")
 if ticket then
-    local name = string.format("%s (%s)", wt.worktree, wt.source)
     local title = jira_ticket_title(ticket)
-    wt.tmux.session_name(title ~= "" and (name .. " - " .. title) or name)
+    if title ~= "" then
+        session_name = session_name .. " - " .. title
+    end
 end
 
-local arg = wt.args[0]
-wt.tmux.window(arg and ("pi -- '" .. arg:gsub("'", "'\\''") .. "'") or "pi")
+wt.command(string.format("tmuxl -d %s --session-name=%s", shell_quote(target_dir), shell_quote(session_name)))

@@ -38,6 +38,11 @@
       url = "github:rhermens/wt";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    tmuxl = {
+      url = "github:rhermens/tmuxl";
+      # tmuxl wraps tmux on its runtime PATH, so use the same pin as the hosts.
+      inputs.nixpkgs.follows = "nixpkgs-tmux";
+    };
     github-stream = {
       url = "github:rhermens/github-stream";
       inputs.nixpkgs.follows = "nixpkgs";

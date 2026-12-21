@@ -26,6 +26,9 @@ in
       "tuya"
       "mcp_server"
     ];
+    customComponents = [
+      pkgs.home-assistant-custom-components.waste_collection_schedule
+    ];
     themes = with pkgs.home-assistant-themes; [
       catppuccin
     ];
