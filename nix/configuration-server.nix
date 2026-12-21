@@ -11,6 +11,7 @@
       ./server/home-assistant.nix
       ./server/http.nix
       ./x/security.nix
+      ./x/sshd.nix
       ./x/tailscale.nix
       ./x/nix.nix
     ];
@@ -91,16 +92,6 @@
     };
   };
 
-  services.openssh = {
-    enable = true;
-    openFirewall = true;
-    settings = {
-      PasswordAuthentication = false;
-      AllowUsers = [ "roy" ];
-      PermitRootLogin = "no";
-    };
-  };
-
   security.sudo.wheelNeedsPassword = false;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
@@ -109,7 +100,6 @@
     description = "Roy";
     extraGroups = [ "networkmanager" "wheel" "docker" ];
     shell = pkgs.zsh;
-    openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG5ZGucs7n4jsJNHLfdj96oq565qVXZeB1QW8/fvFQM7" ];
   };
 
   home-manager = {

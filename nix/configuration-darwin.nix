@@ -14,6 +14,7 @@
     ./darwin/microsoft.nix
     ./x/nix.nix
     ./x/security.nix
+    ./x/sshd.nix
     ./x/tailscale.nix
   ];
 

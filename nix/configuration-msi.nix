@@ -16,6 +16,7 @@
       ./linux/lang.nix
       ./linux/wm/gnome.nix
       ./x/security.nix
+      ./x/sshd.nix
       ./x/tailscale.nix
       ./x/nix.nix
     ];
