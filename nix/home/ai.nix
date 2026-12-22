@@ -9,6 +9,8 @@
     ./ai/pi.nix
   ];
 
+  _module.args.agentSkillsDir = inputs.agents.packages.${pkgs.stdenv.hostPlatform.system}.flat-skills.outPath;
+
   home.packages = [
     pkgs.nodejs
     pkgs.python3

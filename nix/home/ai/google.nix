@@ -1,26 +1,4 @@
-{ inputs, lib, pkgs, ... }:
-let
-  skillsRoot = inputs.agents + "/skills";
-  flattenedAgentSkills = lib.concatMapAttrs (
-    category: type:
-    if type != "directory" then
-      { }
-    else
-      let
-        catDir = skillsRoot + "/${category}";
-      in
-      if builtins.pathExists (catDir + "/SKILL.md") then
-        { ${category} = catDir; }
-      else
-        lib.concatMapAttrs (
-          skill: skillType:
-          if skillType == "directory" && builtins.pathExists (catDir + "/${skill}/SKILL.md") then
-            { ${skill} = catDir + "/${skill}"; }
-          else
-            { }
-        ) (builtins.readDir catDir)
-  ) (builtins.readDir skillsRoot);
-in
+{ agentSkillsDir, pkgs, ... }:
 {
   home.file.".gemini/config/hooks.json".source = (pkgs.formats.json { }).generate "antigravity-hooks.json" {
     tmux-notify = {
@@ -45,7 +23,7 @@ in
     context = {
       AGENTS = ../../../ai/AGENTS.md;
     };
-    skills = flattenedAgentSkills;
+    skills = agentSkillsDir;
     mutableSettings = true;
     permissions = {
       allow = [ "mcp(*)" ];

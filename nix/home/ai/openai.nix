@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }:
+{ agentSkillsDir, pkgs, ... }:
 {
   home.packages = [ pkgs.chatgpt ];
 
@@ -6,7 +6,7 @@
     enable = true;
     enableMcpIntegration = true;
     mutableSettings = true;
-    skills = "${inputs.agents}/skills";
+    skills = agentSkillsDir;
     settings = {
       approval_policy = "on-request";
       approvals_reviewer = "auto_review";

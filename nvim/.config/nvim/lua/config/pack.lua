@@ -36,7 +36,8 @@ vim.pack.add({
     'https://github.com/neovim/nvim-lspconfig',
     'https://github.com/saghen/blink.lib',
     'https://github.com/stevearc/aerial.nvim',
-    { src = 'https://github.com/saghen/blink.cmp', version = 'v1' },
+    -- Track release tags so Blink can select the matching Rust binary.
+    { src = 'https://github.com/saghen/blink.cmp', version = vim.version.range('1.*') },
 
     -- embedded
     'https://github.com/Aietes/esp32.nvim',
