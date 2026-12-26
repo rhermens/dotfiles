@@ -29,10 +29,6 @@
     pkgs.bubblewrap
   ];
 
-  home.file = {
-    # ".config/herdr".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/core/.config/git";
-  };
-
   programs.mcp = {
     enable = true;
     servers = {
@@ -55,9 +51,5 @@
         url = "https://hm.rh-development.nl/api/mcp";
       };
     };
-  };
-
-  programs.herdr = {
-    enable = true;
   };
 }

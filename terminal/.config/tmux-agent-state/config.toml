@@ -2,6 +2,7 @@
 poll_interval_ms = 1000
 
 # Label for an idle agent.
+use_idle_icon = false
 idle_icon = "○"
 
 # Pulse frames, in display order.
