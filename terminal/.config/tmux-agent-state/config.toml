@@ -1,0 +1,8 @@
+# Milliseconds between polls.
+poll_interval_ms = 1000
+
+# Label for an idle agent.
+idle_icon = "○"
+
+# Pulse frames, in display order.
+spinner_frames = ["⁘", "⁙", "·", "⁙"]

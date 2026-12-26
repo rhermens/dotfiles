@@ -3,7 +3,9 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    # Last nixpkgs revision with tmux 3.7c; tmux 3.8 segfaults in choose-tree.
+    # The current Sentry CLI build fails its source-map integration tests.
+    nixpkgs-sentry-cli.url = "github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
+    # Keep tmuxl's build toolchain pinned; Home Manager supplies its runtime tmux.
     nixpkgs-tmux.url = "github:nixos/nixpkgs/3d5072d4576db81df6e1c7fc23eadec306677491";
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
     nix-darwin = {
@@ -40,8 +42,11 @@
     };
     tmuxl = {
       url = "github:rhermens/tmuxl";
-      # tmuxl wraps tmux on its runtime PATH, so use the same pin as the hosts.
       inputs.nixpkgs.follows = "nixpkgs-tmux";
+    };
+    tmux-agent-state = {
+      url = "github:rhermens/tmux-agent-state";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     github-stream = {
       url = "github:rhermens/github-stream";
@@ -72,15 +77,23 @@
     };
   };
 
-  outputs = { self, nixpkgs, disko, sops-nix, nixpkgs-tmux, determinate, nix-darwin, home-manager, lanzaboote, hp-tracerled, git-watch, exiled-exchange-2, ... }@inputs:
+  outputs = { self, nixpkgs, disko, sops-nix, determinate, nix-darwin, home-manager, lanzaboote, hp-tracerled, git-watch, exiled-exchange-2, ... }@inputs:
     let
       tmuxPin = {
         nixpkgs.overlays = [
           (final: prev: {
-            tmux = (import nixpkgs-tmux {
-              system = prev.stdenv.hostPlatform.system;
-              config = prev.config;
-            }).tmux;
+            # Drop this override once nixos-unstable includes the choose-tree fix in 3.8a.
+            tmux = prev.tmux.overrideAttrs (let
+              version = "3.8a";
+            in {
+              inherit version;
+              src = prev.fetchFromGitHub {
+                owner = "tmux";
+                repo = "tmux";
+                tag = version;
+                hash = "sha256-mRgO/v2xjkkzmH5PjkQXJ3yjW4JzDM7ocHID/O/1cM8=";
+              };
+            });
           })
         ];
       };

@@ -47,23 +47,6 @@
       permissions.defaultMode = "auto";
       disableClaudeAiConnectors = true;
       attribution = false;
-      hooks = {
-        Stop = [
-          {
-            matcher = "*";
-            hooks = [
-              {
-                type = "command";
-                command = ../../../terminal/.config/tmux/session-option-notify.sh;
-              }
-              {
-                type = "command";
-                command = ../../../terminal/.config/tmux/window-notify.sh;
-              }
-            ];
-          }
-        ];
-      };
     };
   };
 }

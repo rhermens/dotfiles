@@ -6,6 +6,8 @@
 
   imports = [
     inputs.sops-nix.homeManagerModules.sops
+    inputs.tmuxl.homeManagerModules.default
+    inputs.tmux-agent-state.homeManagerModules.default
   ];
 
   home.packages = [
@@ -15,7 +17,7 @@
     pkgs.hydra-check
 
     pkgs.tmux
-    inputs.tmuxl.packages.${pkgs.stdenv.hostPlatform.system}.default
+    config.services.tmux-agent-state.package
     pkgs.tree
     pkgs.tree-sitter
     pkgs.neovim
@@ -44,8 +46,12 @@
     ".config/tmux".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/terminal/.config/tmux";
     ".config/tmuxl".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/dev/.config/tmuxl";
     ".config/wt".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/dev/.config/wt";
-    ".tool-versions".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/dev/.tool-versions";
   };
+
+  services.tmux-agent-state.enable = true;
+
+  xdg.configFile."tmux-agent-state/config.toml".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/terminal/.config/tmux-agent-state/config.toml";
 
   home.sessionPath = [
     "${config.home.homeDirectory}/.local/bin"
@@ -57,6 +63,8 @@
     OBSIDIAN_VAULT_PATH = "${config.home.homeDirectory}/notes";
     SOPS_AGE_KEY_FILE = config.sops.age.keyFile;
   };
+
+  programs.tmuxl.enable = true;
 
   programs.ssh = {
     enable = true;

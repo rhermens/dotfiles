@@ -1,9 +1,15 @@
 { ... }:
+let
+  contextWindow = 32768;
+in
 {
   services.ollama = {
-    enable = false;
+    enable = true;
     environmentVariables = {
-      OLLAMA_CONTEXT_LENGTH = "32768";
+      OLLAMA_CONTEXT_LENGTH = toString contextWindow;
+      OLLAMA_FLASH_ATTENTION = "1";
+      OLLAMA_KV_CACHE_TYPE = "q8_0";
+      OLLAMA_MAX_LOADED_MODELS = "1";
     };
   };
 
@@ -13,12 +19,18 @@
     baseUrl = "http://127.0.0.1:11434/v1";
     models = [
       {
-        id = "gemma4:e4b";
-        contextWindow = 32768;
+        id = "gpt-oss:20b";
+        inherit contextWindow;
+        reasoning = true;
+        input = [ "text" ];
+      }
+      {
+        id = "qwen3.8:27b";
+        inherit contextWindow;
         reasoning = true;
         input = [ "text" "image" ];
         samplingParams = {
-          temperature = 0.4;
+          temperature = 1.0;
         };
       }
     ];
