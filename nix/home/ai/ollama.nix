@@ -19,6 +19,12 @@ in
     baseUrl = "http://127.0.0.1:11434/v1";
     models = [
       {
+        id = "bonsai-2:27b";
+        inherit contextWindow;
+        reasoning = true;
+        input = [ "text" "image" ];
+      }
+      {
         id = "gpt-oss:20b";
         inherit contextWindow;
         reasoning = true;
