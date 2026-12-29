@@ -1,5 +1,5 @@
 { lib, config, pkgs, ... }:
-let 
+let
   quirk = ./home-assistant-quirks/co2bj_shbwrllktmp0w8oa.py;
   configDir = config.services.home-assistant.configDir;
 in
@@ -8,6 +8,13 @@ in
     enable = true;
     package = pkgs.home-assistant.override {
       packageOverrides = final: prev: {
+        python-homewizard-energy = (prev.python-homewizard-energy.override {
+          # aresponses' pytest-asyncio 0.26 breaks with pytest 9.2.
+          pytestCheckHook = final.pytest9_1CheckHook;
+        }).overridePythonAttrs (old: {
+          # The upstream multidict cap predates multidict 7.
+          pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "multidict" ];
+        });
         # Essent requires this header on its public pricing API.
         # https://github.com/home-assistant/core/issues/172905
         essent-dynamic-pricing = prev.essent-dynamic-pricing.overridePythonAttrs (old: {
@@ -33,7 +40,7 @@ in
       catppuccin
     ];
     config = {
-      homeassistant.external_url = "https://hm.rh-development.nl";
+      http.server_host = "0.0.0.0";
       default_config = {};
       "automation ui" = "!include automations.yaml";
       automation = [
@@ -109,29 +116,6 @@ in
           mode = "queued";
         }
       ];
-    };
-  };
-
-  networking = {
-    firewall.allowedTCPPorts = [
-      8123
-    ];
-  };
-
-  services.nginx = {
-    recommendedProxySettings = true;
-    virtualHosts = {
-      "hm.rh-development.nl" = {
-        forceSSL = true;
-        enableACME = true;
-        extraConfig = ''
-          proxy_buffering off;
-        '';
-        locations."/" = {
-          proxyPass = "http://[::1]:8123";
-          proxyWebsockets = true;
-        };
-      };
     };
   };
 

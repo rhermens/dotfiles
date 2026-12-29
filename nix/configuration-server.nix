@@ -1,15 +1,15 @@
-{ pkgs, inputs, ... }:
+{ pkgs, inputs, config, ... }:
 {
   imports =
     [
       inputs.disko.nixosModules.disko
       inputs.home-manager.nixosModules.home-manager
       inputs.sops-nix.nixosModules.sops
+      inputs.hermes-agent.nixosModules.default
       # Include the results of the hardware scan.
       ./hardware/hardware-configuration-server.nix
       ./disks/disks-server.nix
       ./server/home-assistant.nix
-      ./server/http.nix
       ./x/security.nix
       ./x/sshd.nix
       ./x/tailscale.nix
@@ -42,6 +42,13 @@
   networking = {
     hostName = "server";
     networkmanager.enable = true;
+    firewall = {
+      interfaces.tailscale0.allowedTCPPorts = [ 8123 ];
+      extraCommands = ''
+        iptables -w -A nixos-fw -p tcp -s 192.168.1.0/24 \
+          --dport 8123 -j nixos-fw-accept
+      '';
+    };
   };
 
   # Set your time zone.
@@ -63,6 +70,39 @@
   };
 
   hardware.graphics.enable = true;
+
+  sops.secrets."hermes/env".restartUnits = [ "hermes-agent.service" ];
+  services.hermes-agent = {
+    enable = true;
+    container.enable = true;
+    environmentFiles = [ config.sops.secrets."hermes/env".path ];
+    addToSystemPackages = true;
+    settings.skills.external_dirs = [ "${inputs.agents}/skills" ];
+    mcpServers.home-assistant = {
+      url = "http://127.0.0.1:8123/api/mcp";
+      headers.Authorization = "Bearer \${HOME_ASSISTANT_MCP_TOKEN}";
+    };
+    settings.model = {
+      provider = "openai-codex";
+      default = "gpt-6.2-sol";
+    };
+    settings.webapp = {
+      enabled = true;
+      host = "0.0.0.0";
+      port = 9120;
+    };
+    settings.dashboard = {
+      oauth = {
+        client_id = "agent:cmy7szm4a00c5mo02dqleh4yf";
+      };
+    };
+  };
+
+  systemd.services.hermes-agent = {
+    unitConfig.ConditionFileNotEmpty = config.sops.secrets."hermes/env".path;
+    # Hermes writes settings during activation without changing the service unit.
+    restartTriggers = [ (builtins.hashString "sha256" (builtins.toJSON config.services.hermes-agent.settings)) ];
+  };
 
   services.printing.enable = true;
   services.samba = {
@@ -120,6 +160,7 @@
     unzip
     wget
     lsof
+    dix
   ];
 
   programs.nix-ld.enable = true;

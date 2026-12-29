@@ -26,6 +26,7 @@
     pkgs.llmfit
     inputs.qmd.packages.${pkgs.stdenv.hostPlatform.system}.default
   ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+    inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop
     pkgs.bubblewrap
   ];
 
@@ -48,7 +49,7 @@
         url = "https://mcp.atlassian.com/v2/mcp";
       };
       home-assistant = {
-        url = "https://hm.rh-development.nl/api/mcp";
+        url = "http://server:8123/api/mcp";
       };
     };
   };

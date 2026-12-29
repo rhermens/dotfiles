@@ -28,6 +28,13 @@ nixos-rebuild switch \
   --sudo
 ```
 
+### Private web services
+
+Connect from the home LAN (`192.168.1.0/24`) or Tailscale. Use LAN DNS or MagicDNS to resolve `server`.
+Leave port `8123` unforwarded on the router.
+
+- [Home Assistant](http://server:8123): Update the companion app to use this URL.
+
 ## Cleanup
 
 On NixOS, delete old generations and collect unused store paths:
