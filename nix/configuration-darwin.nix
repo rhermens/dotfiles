@@ -101,6 +101,9 @@
       {
         app = "/Applications/Claude.app";
       }
+      {
+        app = "/Applications/Hermes Agent.app";
+      }
     ];
   };
 
