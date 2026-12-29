@@ -1,9 +1,11 @@
 local dap = require('dap')
 
--- Provided by pkgs.lldb.
+-- Use Apple's debugger on macOS and pkgs.lldb on Linux.
+local is_macos = vim.fn.has("mac") == 1
 dap.adapters.lldb = {
     type = "executable",
-    command = "lldb-dap",
+    command = is_macos and "/usr/bin/xcrun" or "lldb-dap",
+    args = is_macos and { "lldb-dap" } or nil,
     name = "lldb",
 }
 

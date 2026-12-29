@@ -48,7 +48,6 @@ in
 
     pkgs.vscode-js-debug
     pkgs.delve
-    pkgs.lldb
 
     pkgs.python314Packages.pylatexenc
 
@@ -66,6 +65,8 @@ in
 
     inputs.nixpkgs-sentry-cli.legacyPackages.${pkgs.stdenv.hostPlatform.system}.sentry-cli
     pkgs.awscli2
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+    pkgs.lldb
   ];
 
   home.file = {
