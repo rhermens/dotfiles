@@ -17,9 +17,6 @@
     context = ../../../ai/AGENTS.md;
     settings = {
       theme = "system";
-      defaultProvider = "openai-codex";
-      defaultModel = "gpt-6.2-sol";
-      defaultThinkingLevel = "medium";
       terminal = {
         showTerminalProgress = true;
       };
