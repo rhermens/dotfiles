@@ -12,31 +12,35 @@
       config.sops.secrets."hermes/env".path
     ];
     addToSystemPackages = true;
-    hermesHomeFiles."SOUL.md" = ../../ai/SOUL.md;
-    hermesHomeFiles."profiles/werk/SOUL.md" = ../../ai/SOUL.md;
-    # The managed gateway expects these profile state directories to exist.
-    hermesHomeFiles."profiles/werk/cron/.keep" = "";
-    hermesHomeFiles."profiles/werk/sessions/.keep" = "";
-    hermesHomeFiles."profiles/werk/logs/.keep" = "";
-    hermesHomeFiles."profiles/werk/memories/.keep" = "";
-    settings.skills.external_dirs = [ "${inputs.agents}/skills" ];
+    hermesHomeFiles = {
+      "SOUL.md" = ../../ai/SOUL.md;
+      "profiles/werk/SOUL.md" = ../../ai/SOUL.md;
+      # The managed gateway expects these profile state directories to exist.
+      "profiles/werk/cron/.keep" = "";
+      "profiles/werk/sessions/.keep" = "";
+      "profiles/werk/logs/.keep" = "";
+      "profiles/werk/memories/.keep" = "";
+    };
     mcpServers.home-assistant = {
       url = "http://127.0.0.1:8123/api/mcp";
       headers.Authorization = "Bearer \${HOME_ASSISTANT_MCP_TOKEN}";
     };
-    settings.model = {
-      provider = "openai-codex";
-      default = "gpt-6.2-sol";
-    };
-    settings.wake_word.enabled = false;
-    settings.webapp = {
-      enabled = true;
-      host = "0.0.0.0";
-      port = 9120;
-    };
-    settings.dashboard = {
-      oauth = {
-        client_id = "agent:cmy7szm4a00c5mo02dqleh4yf";
+    settings = {
+      skills.external_dirs = [ "${inputs.agents}/skills" ];
+      model = {
+        provider = "openai-codex";
+        default = "gpt-6.2-sol";
+      };
+      wake_word.enabled = false;
+      webapp = {
+        enabled = true;
+        host = "0.0.0.0";
+        port = 9120;
+      };
+      dashboard = {
+        oauth = {
+          client_id = "agent:cmy7szm4a00c5mo02dqleh4yf";
+        };
       };
     };
   };

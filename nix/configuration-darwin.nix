@@ -41,7 +41,6 @@
 
   networking.hostName = "MBP-Roy";
 
-  system.primaryUser = "roy";
   users.users.roy = {
     name = "roy";
     home = "/Users/roy";
@@ -87,32 +86,34 @@
 
   programs.zsh.enable = true;
 
-  system.defaults.dock = {
-    autohide = true;
-    persistent-apps = [
-      {
-        app = "${pkgs.ghostty-bin}/Applications/Ghostty.app";
-      }
-      {
-        app = "${pkgs.google-chrome}/Applications/Google Chrome.app";
-      }
-      {
-        app = "${pkgs.obsidian}/Applications/Obsidian.app";
-      }
-      {
-        app = "/Applications/Claude.app";
-      }
-    ];
+  system = {
+    primaryUser = "roy";
+    defaults = {
+      dock = {
+        autohide = true;
+        persistent-apps = [
+          {
+            app = "${pkgs.ghostty-bin}/Applications/Ghostty.app";
+          }
+          {
+            app = "${pkgs.google-chrome}/Applications/Google Chrome.app";
+          }
+          {
+            app = "${pkgs.obsidian}/Applications/Obsidian.app";
+          }
+          {
+            app = "/Applications/Claude.app";
+          }
+        ];
+      };
+      screencapture.target = "clipboard";
+    };
+
+    # Set Git commit hash for darwin-version.
+    configurationRevision = self.rev or self.dirtyRev or null;
+
+    # Used for backwards compatibility, please read the changelog before changing.
+    # $ darwin-rebuild changelog
+    stateVersion = 6;
   };
-
-  system.defaults = {
-    screencapture.target = "clipboard";
-  };
-
-  # Set Git commit hash for darwin-version.
-  system.configurationRevision = self.rev or self.dirtyRev or null;
-
-  # Used for backwards compatibility, please read the changelog before changing.
-  # $ darwin-rebuild changelog
-  system.stateVersion = 6;
 }

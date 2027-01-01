@@ -44,14 +44,17 @@
   };
 
   # Keep the bootloader aligned with the existing NixOS-boot EFI entry.
-  boot.loader.grub = {
-    enable = true;
-    efiSupport = true;
-    device = "nodev";
+  boot = {
+    loader = {
+      grub = {
+        enable = true;
+        efiSupport = true;
+        device = "nodev";
+      };
+      efi.canTouchEfiVariables = true;
+    };
+    kernelParams = [ ];
   };
-  boot.loader.efi.canTouchEfiVariables = true;
-
-  boot.kernelParams = [ ];
 
   networking.hostName = "msi"; # Define your hostname.
 
@@ -85,27 +88,27 @@
     nvidiaSettings = true;
   };
 
-  services.xserver = {
-    enable = true;
-    videoDrivers = [ "nvidia" ];
-    xkb = {
-      layout = "us";
-      variant = "";
-    };
-  };
-
-  services.printing.enable = true;
-
-  # Enable sound with pipewire.
-  services.pulseaudio.enable = false;
   security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    wireplumber = {
+  services = {
+    xserver = {
       enable = true;
+      videoDrivers = [ "nvidia" ];
+      xkb = {
+        layout = "us";
+        variant = "";
+      };
+    };
+    printing.enable = true;
+    # Enable sound with pipewire.
+    pulseaudio.enable = false;
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+      wireplumber = {
+        enable = true;
+      };
     };
   };
 
@@ -149,9 +152,11 @@
     brightnessctl
   ];
 
-  programs.nix-ld.enable = true;
-  programs.zsh.enable = true;
-  programs.steam.enable = true;
+  programs = {
+    nix-ld.enable = true;
+    zsh.enable = true;
+    steam.enable = true;
+  };
 
   virtualisation.docker.enable = false;
   virtualisation.oci-containers.backend = "docker";

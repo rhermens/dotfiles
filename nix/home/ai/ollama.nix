@@ -1,4 +1,4 @@
-{ ... }:
+_:
 let
   contextWindow = 32768;
 in

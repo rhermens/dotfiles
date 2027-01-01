@@ -67,15 +67,22 @@
   };
 
   # Bootloader.
-  boot.loader.systemd-boot.enable = lib.mkForce false;
-  boot.loader.efi.canTouchEfiVariables = true;
+  boot = {
+    loader = {
+      systemd-boot.enable = lib.mkForce false;
+      efi.canTouchEfiVariables = true;
+    };
+    kernelParams = [ "nvidia.NVreg_PreserveVideoMemoryAllocations=1" ];
+  };
 
-  boot.kernelParams = [ "nvidia.NVreg_PreserveVideoMemoryAllocations=1" ];
-
-  networking.hostName = "omen"; # Define your hostname.
-
-  # Enable networking
-  networking.networkmanager.enable = true;
+  networking = {
+    hostName = "omen"; # Define your hostname.
+    # Enable networking
+    networkmanager.enable = true;
+    # Allow Chromecast discovery over multicast DNS. Cast connections use
+    # outbound TCP, which the stateful firewall already permits.
+    firewall.allowedUDPPorts = [ 5353 ];
+  };
 
   # Set your time zone.
   time.timeZone = "Europe/Amsterdam";
@@ -95,66 +102,64 @@
     LC_TIME = "nl_NL.UTF-8";
   };
 
-  hardware.graphics.enable = true;
-
-  hardware.nvidia = {
-    modesetting.enable = true;
-    powerManagement.enable = true;
-    powerManagement.finegrained = false;
-    nvidiaSettings = true;
-  };
-
-  hardware.xpadneo.enable = true;
-
-  services.hp-tracerled = {
-    enable = true;
-    color = "FFFFFF";
-    mode = "static";
-    speed = 1;
-  };
-
-  services.xserver = {
-    enable = true;
-    videoDrivers = [ "nvidia" ];
-    xkb = {
-      layout = "us";
-      variant = "";
+  hardware = {
+    graphics.enable = true;
+    nvidia = {
+      modesetting.enable = true;
+      powerManagement.enable = true;
+      powerManagement.finegrained = false;
+      nvidiaSettings = true;
     };
+    xpadneo.enable = true;
   };
 
-  services.printing.enable = true;
-
-  # Enable sound with pipewire.
-  services.pulseaudio.enable = false;
   security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    wireplumber = {
+  services = {
+    hp-tracerled = {
       enable = true;
-      extraConfig = {
-        "51-swap-lr" = {
-          "monitor.alsa.rules" = [
-            {
-              matches = [
-                {
-                  "node.name" = "~alsa_output.*";
-                }
-              ];
-              actions.update-props = {
-                "audio.position" = [ "FR" "FL" ];
-                "session.suspend-timeout-seconds" = 0;
-              };
-            }
-          ];
+      color = "FFFFFF";
+      mode = "static";
+      speed = 1;
+    };
+    xserver = {
+      enable = true;
+      videoDrivers = [ "nvidia" ];
+      xkb = {
+        layout = "us";
+        variant = "";
+      };
+    };
+    printing.enable = true;
+    # Enable sound with pipewire.
+    pulseaudio.enable = false;
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+      wireplumber = {
+        enable = true;
+        extraConfig = {
+          "51-swap-lr" = {
+            "monitor.alsa.rules" = [
+              {
+                matches = [
+                  {
+                    "node.name" = "~alsa_output.*";
+                  }
+                ];
+                actions.update-props = {
+                  "audio.position" = [ "FR" "FL" ];
+                  "session.suspend-timeout-seconds" = 0;
+                };
+              }
+            ];
+          };
         };
       };
     };
+    hardware.openrgb.enable = true;
   };
-
-  services.hardware.openrgb.enable = true;
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
@@ -185,29 +190,28 @@
     inputs.exiled-exchange-2.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
-  programs.nix-ld.enable = true;
-  programs.zsh.enable = true;
-  programs.steam.enable = true;
-  programs.steam.extraCompatPackages = [ pkgs.proton-ge-bin ];
-
-  programs.bazecor = {
-    enable = true;
-    package = pkgs.symlinkJoin {
-      name = "bazecor-xwayland";
-      paths = [ pkgs.bazecor ];
-      nativeBuildInputs = [ pkgs.makeWrapper ];
-      postBuild = ''
-        wrapProgram $out/bin/bazecor --add-flags "--ozone-platform=x11"
-      '';
+  programs = {
+    nix-ld.enable = true;
+    zsh.enable = true;
+    steam = {
+      enable = true;
+      extraCompatPackages = [ pkgs.proton-ge-bin ];
+    };
+    bazecor = {
+      enable = true;
+      package = pkgs.symlinkJoin {
+        name = "bazecor-xwayland";
+        paths = [ pkgs.bazecor ];
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''
+          wrapProgram $out/bin/bazecor --add-flags "--ozone-platform=x11"
+        '';
+      };
     };
   };
 
   virtualisation.docker.enable = true;
   virtualisation.oci-containers.backend = "docker";
-
-  # Allow Chromecast discovery over multicast DNS. Cast connections use
-  # outbound TCP, which the stateful firewall already permits.
-  networking.firewall.allowedUDPPorts = [ 5353 ];
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
