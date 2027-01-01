@@ -1,18 +1,5 @@
 { inputs, config, lib, pkgs, ... }:
 let
-  # pnpm 11.27.0 is insecure. Newer pnpm requires workspace packages to stay in place during pruning.
-  vueLanguageServer = (pkgs.vue-language-server.override { pnpm_11_27_0 = pkgs.pnpm_11; }).overrideAttrs (old: {
-    preInstall = lib.replaceStrings [
-      ''
-        # the mv commands are workaround for https://github.com/pnpm/pnpm/issues/8307
-        mv packages packages.dontpruneme
-        CI=true pnpm prune --prod
-        find packages.dontpruneme/**/node_modules -xtype l -delete
-        mv packages.dontpruneme packages
-      ''
-    ] [ "CI=true pnpm prune --prod\n" ] old.preInstall;
-  });
-
   wt = inputs.wt.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
     # Cargo changed the build script output directory layout. Match the man page by name.
     postInstall = lib.replaceStrings [ "-path '*/build/wt-*/out/wt.1'" ] [ "-name wt.1" ] old.postInstall;
@@ -38,7 +25,7 @@ in
     pkgs.lua-language-server
     pkgs.tailwindcss-language-server
     pkgs.vtsls
-    vueLanguageServer
+    pkgs.vue-language-server
     pkgs.vscode-langservers-extracted
     pkgs.gopls
     pkgs.nixd

@@ -5,8 +5,6 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     # The current Sentry CLI build fails its source-map integration tests.
     nixpkgs-sentry-cli.url = "github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
-    # Keep tmuxl's build toolchain pinned; Home Manager supplies its runtime tmux.
-    nixpkgs-tmux.url = "github:nixos/nixpkgs/3d5072d4576db81df6e1c7fc23eadec306677491";
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin/master";
@@ -43,7 +41,7 @@
     };
     tmuxl = {
       url = "github:rhermens/tmuxl";
-      inputs.nixpkgs.follows = "nixpkgs-tmux";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     tmux-agent-state = {
       url = "github:rhermens/tmux-agent-state";
@@ -79,46 +77,23 @@
   };
 
   outputs = { self, nixpkgs, nix-darwin, ... }@inputs:
-    let
-      tmuxPin = {
-        nixpkgs.overlays = [
-          (final: prev: {
-            # Drop this override once nixos-unstable includes the choose-tree fix in 3.8a.
-            tmux = prev.tmux.overrideAttrs (let
-              version = "3.8a";
-            in {
-              inherit version;
-              src = prev.fetchFromGitHub {
-                owner = "tmux";
-                repo = "tmux";
-                tag = version;
-                hash = "sha256-mRgO/v2xjkkzmH5PjkQXJ3yjW4JzDM7ocHID/O/1cM8=";
-              };
-            });
-          })
-        ];
-      };
-    in
     {
       nixosConfigurations = {
         omen = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; };
           modules = [
-            tmuxPin
             ./nix/configuration-omen.nix
           ];
         };
         msi = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; };
           modules = [
-            tmuxPin
             ./nix/configuration-msi.nix
           ];
         };
         server = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; };
           modules = [
-            tmuxPin
             ./nix/configuration-server.nix
           ];
         };
@@ -129,7 +104,6 @@
           specialArgs = { inherit inputs self; };
 
           modules = [
-            tmuxPin
             ./nix/configuration-darwin.nix
           ];
         };
