@@ -66,6 +66,9 @@
         ./home/qdrant-darwin.nix
       ];
       home.homeDirectory = "/Users/roy";
+      home.sessionVariables = {
+        CODING_AGENT = "claude";
+      };
     };
   };
 
@@ -81,7 +84,7 @@
     enable = true;
     enableZshIntegration = true;
     brews = [ "docker" "docker-compose" "autoraise" ];
-    casks = [ "linearmouse" "displaylink" "docker-desktop" "hammerspoon" "monitorcontrol" "bazecor" "claude" "hermes-desktop" ];
+    casks = [ "linearmouse" "displaylink" "docker-desktop" "hammerspoon" "monitorcontrol" "bazecor" "claude" ];
   };
 
   programs.zsh.enable = true;
@@ -100,9 +103,6 @@
       }
       {
         app = "/Applications/Claude.app";
-      }
-      {
-        app = "/Applications/Hermes Agent.app";
       }
     ];
   };

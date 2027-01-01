@@ -17,4 +17,4 @@ end
 tmuxl.window(nil)
 tmuxl.window("nvim") -- open neovim
 tmuxl.window(nil)
-tmuxl.window("pi")
+tmuxl.window(os.getenv("CODING_AGENT"))

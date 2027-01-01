@@ -18,6 +18,7 @@
     nautilus
     seahorse
     hyprpwcenter
+    grim
   ];
 
   services.gvfs.enable = true;

@@ -1,4 +1,13 @@
-{ inputs, lib, pkgs, ... }:
+{ config, inputs, lib, pkgs, ... }:
+let
+  homeAssistantMcp = pkgs.writeShellScript "home-assistant-mcp" ''
+    token=$(cat ${lib.escapeShellArg config.sops.secrets.home_assistant_mcp_token.path})
+    exec ${lib.getExe pkgs.mcp-proxy} \
+      --transport streamablehttp \
+      -H Authorization "Bearer $token" \
+      http://server:8123/api/mcp
+  '';
+in
 {
   imports = [
     inputs.agents.homeManagerModules.default
@@ -26,9 +35,10 @@
     pkgs.llmfit
     inputs.qmd.packages.${pkgs.stdenv.hostPlatform.system}.default
   ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-    inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop
     pkgs.bubblewrap
   ];
+
+  sops.secrets.home_assistant_mcp_token = { };
 
   programs.mcp = {
     enable = true;
@@ -49,7 +59,7 @@
         url = "https://mcp.atlassian.com/v2/mcp";
       };
       home-assistant = {
-        url = "http://server:8123/api/mcp";
+        command = toString homeAssistantMcp;
       };
     };
   };

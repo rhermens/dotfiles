@@ -1,5 +1,9 @@
-{ agentSkillsDir, ... }:
+{ agentSkillsDir, pkgs, ... }:
 {
+  home.packages = [
+    pkgs.antigravity-hub
+  ];
+
   programs.antigravity-cli = {
     enable = true;
     enableMcpIntegration = true;

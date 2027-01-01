@@ -30,6 +30,7 @@ in
       "analytics"
       "essent"
       "homewizard"
+      "tplink"
       "tuya"
       "mcp_server"
     ];
@@ -40,7 +41,6 @@ in
       catppuccin
     ];
     config = {
-      http.server_host = "0.0.0.0";
       default_config = {};
       "automation ui" = "!include automations.yaml";
       automation = [
@@ -69,7 +69,7 @@ in
         }
         {
           id = "huis_lamps_schedule";
-          alias = "Huis lamps brightness schedule";
+          alias = "Huis lamps brightness and color temperature schedule";
           triggers = [
             {
               trigger = "time";
@@ -105,7 +105,10 @@ in
                       {
                         action = "light.turn_on";
                         target.entity_id = "{{ repeat.item }}";
-                        data.brightness_pct = "{{ 50 if 6 <= now().hour < 17 else (20 if 17 <= now().hour < 20 else 1) }}";
+                        data = {
+                          brightness_pct = "{{ 50 if 6 <= now().hour < 17 else (20 if 17 <= now().hour < 20 else 1) }}";
+                          color_temp_kelvin = "{{ 3200 if 6 <= now().hour < 17 else (2700 if 17 <= now().hour < 20 else 2000) }}";
+                        };
                       }
                     ];
                   }
