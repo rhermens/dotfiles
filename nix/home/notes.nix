@@ -7,7 +7,7 @@
   services.git-watch = {
     notes = {
       enable = true;
-      logLevel = "debug";
+      logLevel = "info";
       path = "~/notes";
     };
   };

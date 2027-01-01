@@ -8,7 +8,7 @@ if ticket then
     tmuxl.env("WT_GITHUB_SOCKET", github_socket)
     tmuxl.window({
         "jira-stream watch --ticket " .. ticket .. " --socket " .. jira_socket,
-        "github-stream --socket " .. github_socket
+        'GITHUB_TOKEN="$(gh auth token)" github-stream --socket ' .. github_socket
     })
 else
     tmuxl.window(nil) -- blank shell window

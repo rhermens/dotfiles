@@ -29,9 +29,6 @@ vim.pack.add({
     -- http
     'https://github.com/mistweaverco/kulala.nvim',
 
-    -- lint
-    'https://github.com/mfussenegger/nvim-lint',
-
     -- lsp
     'https://github.com/neovim/nvim-lspconfig',
     'https://github.com/saghen/blink.lib',
@@ -51,7 +48,6 @@ vim.pack.add({
 
     -- test
     'https://github.com/nvim-neotest/neotest',
-    'https://github.com/nvim-neotest/neotest-plenary',
     'https://github.com/nvim-neotest/neotest-jest',
     'https://github.com/fredrikaverpil/neotest-golang',
 

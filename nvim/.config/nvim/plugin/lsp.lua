@@ -12,10 +12,11 @@ end
 vim.keymap.set('n', 'K', vim.lsp.buf.hover)
 vim.keymap.set('n', 'gs', vim.lsp.buf.signature_help)
 vim.keymap.set('n', 'gl', vim.diagnostic.open_float)
-vim.keymap.set('n', 'gD', vim.lsp.buf.declaration)
 vim.keymap.set('n', '<F2>', vim.lsp.buf.rename)
 vim.keymap.set({ 'n', 'x' }, '<F3>', buf_fmt)
 vim.keymap.set('n', '<F4>', vim.lsp.buf.code_action)
+
+local fmt_group = vim.api.nvim_create_augroup('LspFormatOnSave', { clear = true })
 
 vim.api.nvim_create_autocmd('LspAttach', {
     callback = function(event)
@@ -23,7 +24,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
         if not client then return end
 
         if client:supports_method('textDocument/formatting') then
+            vim.api.nvim_clear_autocmds({ group = fmt_group, buffer = event.buf })
             vim.api.nvim_create_autocmd('BufWritePre', {
+                group = fmt_group,
                 buffer = event.buf,
                 callback = buf_fmt,
             })

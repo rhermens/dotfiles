@@ -17,7 +17,6 @@ in
     pkgs.nodejs
     pkgs.bun
     pkgs.ghc
-    pkgs.cmake
     pkgs.libllvm
 
     pkgs.typescript-language-server
@@ -35,6 +34,10 @@ in
 
     pkgs.vscode-js-debug
     pkgs.delve
+    pkgs.gotestsum
+
+    pkgs.statix
+    pkgs.deadnix
 
     pkgs.python314Packages.pylatexenc
 
@@ -56,14 +59,6 @@ in
     pkgs.lldb
   ];
 
-  home.file = {
-    ".config/git".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/core/.config/git";
-    ".config/nvim".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/nvim/.config/nvim";
-    ".config/doom".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/emacs/.config/doom";
-    ".config/tmux".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/terminal/.config/tmux";
-    ".config/wt".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/dev/.config/wt";
-  };
-
   programs.mise = {
     enable = true;
     enableZshIntegration = true;
@@ -72,8 +67,4 @@ in
   home.sessionPath = [
     "${config.home.homeDirectory}/.cargo/bin"
   ];
-
-  home.sessionVariables = {
-    GITHUB_TOKEN = "\$(gh auth token)";
-  };
 }
