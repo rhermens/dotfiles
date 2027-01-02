@@ -67,7 +67,7 @@
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/terminal/.config/tmux-agent-state/config.toml";
 
   sops = {
-    defaultSopsFile = ./../secrets/secrets.yaml;
+    defaultSopsFile = ../../secrets/secrets.yaml;
     defaultSopsFormat = "yaml";
 
     age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
@@ -92,14 +92,11 @@
           source "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh"
         fi
       '';
-      shellAliases = {
-        ll = "ls --color=auto -lah";
-      };
       plugins = [
         {
           name = "p10k";
           file = "p10k.zsh";
-          src = ../terminal/.zsh/plugins;
+          src = ../../terminal/.zsh/plugins;
         }
       ];
       antidote = {
@@ -129,5 +126,14 @@
       package = pkgs.man;
       generateCaches = true;
     };
+
+    eza = {
+      enable = true;
+      enableZshIntegration = true;
+      git = true;
+      icons = "auto";
+    };
+
+    bat.enable = true;
   };
 }

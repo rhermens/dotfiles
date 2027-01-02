@@ -1,45 +1,20 @@
 { pkgs, inputs, ... }:
 {
-  imports =
-    [
-      inputs.disko.nixosModules.disko
-      inputs.home-manager.nixosModules.home-manager
-      inputs.sops-nix.nixosModules.sops
-      # Include the results of the hardware scan.
-      ./hardware/hardware-configuration-server.nix
-      ./disks/disks-server.nix
-      ./server/hermes.nix
-      ./server/home-assistant.nix
-      ./x/security.nix
-      ./x/sshd.nix
-      ./x/tailscale.nix
-      ./x/nix.nix
-    ];
+  imports = [
+    inputs.disko.nixosModules.disko
+    ./hardware/hardware-configuration-server.nix
+    ./disks/disks-server.nix
+    ./linux/base.nix
+    ./server/hermes.nix
+    ./server/home-assistant.nix
+  ];
 
-  nixpkgs = {
-    hostPlatform = "x86_64-linux";
-    config.allowUnfree = true;
-  };
+  nix.settings.trusted-users = [ "roy" "root" ];
 
-  nix.settings = {
-    experimental-features = [ "nix-command" "flakes" ];
-    substituters = [
-      "https://cache.nixos.org/"
-      "https://cache.numtide.com"
-    ];
-    trusted-public-keys = [
-      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-    ];
-    trusted-users = [ "roy" "root" ];
-  };
-
-  # Bootloader.
   boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
 
   networking = {
     hostName = "server";
-    networkmanager.enable = true;
     firewall = {
       interfaces.tailscale0.allowedTCPPorts = [ 8123 ];
       extraCommands = ''
@@ -49,27 +24,6 @@
     };
   };
 
-  # Set your time zone.
-  time.timeZone = "Europe/Amsterdam";
-
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "nl_NL.UTF-8";
-    LC_IDENTIFICATION = "nl_NL.UTF-8";
-    LC_MEASUREMENT = "nl_NL.UTF-8";
-    LC_MONETARY = "nl_NL.UTF-8";
-    LC_NAME = "nl_NL.UTF-8";
-    LC_NUMERIC = "nl_NL.UTF-8";
-    LC_PAPER = "nl_NL.UTF-8";
-    LC_TELEPHONE = "nl_NL.UTF-8";
-    LC_TIME = "nl_NL.UTF-8";
-  };
-
-  hardware.graphics.enable = true;
-
-  services.printing.enable = true;
   services.samba = {
     enable = true;
     openFirewall = true;
@@ -99,46 +53,11 @@
 
   security.sudo.wheelNeedsPassword = false;
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.roy = {
-    isNormalUser = true;
-    description = "Roy";
-    extraGroups = [ "networkmanager" "wheel" "docker" ];
-    shell = pkgs.zsh;
-  };
-
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    extraSpecialArgs = { inherit inputs; };
-    users.roy = {
-      imports = [ ./home-core.nix ];
-    };
-  };
-
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
   environment.systemPackages = with pkgs; [
-    neovim
-    git
-    git-lfs
-    unzip
-    wget
-    lsof
     dix
   ];
 
-  programs.nix-ld.enable = true;
-  programs.zsh.enable = true;
-
   virtualisation.docker.enable = true;
-  virtualisation.oci-containers.backend = "docker";
 
-  # This value determines the NixOS release from which the default
-  # settings for stateful data, like file locations and database versions
-  # on your system were taken. It‘s perfectly fine and recommended to leave
-  # this value at the release version of the first install of this system.
-  # Before changing this value read the documentation for this option
-  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "25.11"; # Did you read the comment?
+  system.stateVersion = "25.11";
 }

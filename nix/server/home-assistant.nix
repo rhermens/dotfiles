@@ -7,14 +7,7 @@ in
   services.home-assistant = {
     enable = true;
     package = pkgs.home-assistant.override {
-      packageOverrides = final: prev: {
-        python-homewizard-energy = (prev.python-homewizard-energy.override {
-          # aresponses' pytest-asyncio 0.26 breaks with pytest 9.2.
-          pytestCheckHook = final.pytest9_1CheckHook;
-        }).overridePythonAttrs (old: {
-          # The upstream multidict cap predates multidict 7.
-          pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "multidict" ];
-        });
+      packageOverrides = _final: prev: {
         # Essent requires this header on its public pricing API.
         # https://github.com/home-assistant/core/issues/172905
         essent-dynamic-pricing = prev.essent-dynamic-pricing.overridePythonAttrs (old: {

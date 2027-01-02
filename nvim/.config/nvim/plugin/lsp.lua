@@ -43,6 +43,7 @@ vim.lsp.enable({
     'hls',
     'rust_analyzer',
     'vtsls',
+    'tailwindcss',
     'lua_ls',
     'eslint',
     'clangd',

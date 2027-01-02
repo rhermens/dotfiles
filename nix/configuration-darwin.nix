@@ -52,8 +52,8 @@
     extraSpecialArgs = { inherit inputs; };
     users.roy = {
       imports = [
-        ./home-core.nix
-        ./home-darwin.nix
+        ./home/base.nix
+        ./home/darwin.nix
         ./home/terminal.nix
         ./home/ai.nix
         ./home/fs.nix
